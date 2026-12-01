@@ -7,12 +7,14 @@
  * illuminate/*, and symfony/* as they are tracked elsewhere.
  */
 
-$series = ['13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'];
+$series = ['14.x', '13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'];
+
+$branches = ['14.x' => 'master'];
 
 $data = [];
 
 foreach ($series as $version) {
-    $json = file_get_contents('https://raw.githubusercontent.com/laravel/framework/'.$version.'/composer.json');
+    $json = file_get_contents('https://raw.githubusercontent.com/laravel/framework/'.($branches[$version] ?? $version).'/composer.json');
 
     if ($json === false) {
         fwrite(STDERR, "Unable to download composer.json for {$version}".PHP_EOL);

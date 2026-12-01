@@ -97,6 +97,7 @@ class RegistryTest extends \PHPUnit\Framework\TestCase
     public function it_returns_symfony_version_for_laravel()
     {
         $this->assertSame('^7.0', Registry::symfonyConstraintFor('latest'));
+        $this->assertSame('^8.1', Registry::symfonyConstraintFor('14.x'));
         $this->assertSame('^7.0', Registry::symfonyConstraintFor('11.x'));
         $this->assertSame('^6.2', Registry::symfonyConstraintFor('10.x'));
         $this->assertSame('^6.0', Registry::symfonyConstraintFor('9.x'));
@@ -120,7 +121,7 @@ class RegistryTest extends \PHPUnit\Framework\TestCase
     /** @test */
     public function it_returns_framework_packages_for_every_laravel_version()
     {
-        foreach (['latest', '13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'] as $version) {
+        foreach (['latest', '14.x', '13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'] as $version) {
             $packages = Registry::frameworkPackagesFor($version);
 
             $this->assertNotEmpty($packages, $version);

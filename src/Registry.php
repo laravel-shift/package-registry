@@ -91,6 +91,7 @@ class Registry
     {
         static $constraints = [
             'latest' => '^7.0',
+            '14.x' => '^8.1',
             '13.x' => '^7.4',
             '12.x' => '^7.2',
             '11.x' => '^7.0',
@@ -335,8 +336,8 @@ class Registry
 
     private static function verifyLaravelVersion(string $version): void
     {
-        if (! in_array($version, ['latest', '13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'])) {
-            throw new \InvalidArgumentException(sprintf('Unexpected Laravel version (%s), version must be: latest, 13.x, 12.x, 11.x, 10.x, 9.x, 8.x, 7.x, or 6.x', $version));
+        if (! in_array($version, ['latest', '14.x', '13.x', '12.x', '11.x', '10.x', '9.x', '8.x', '7.x', '6.x'])) {
+            throw new \InvalidArgumentException(sprintf('Unexpected Laravel version (%s), version must be: latest, 14.x, 13.x, 12.x, 11.x, 10.x, 9.x, 8.x, 7.x, or 6.x', $version));
         }
     }
 
